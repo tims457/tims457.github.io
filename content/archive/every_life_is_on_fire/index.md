@@ -4,7 +4,7 @@ date = 2023-12-09
 category = "notebook"
 author = "Tim"
 tags = ["statistical mechanics", "dissipative adaptation", "thermodynamics", "life"]
-description = "Concepts and notes from Every Life Is on Fire: How Thermodynamics Explains the Origins of Living Things and dissipative adaptation"
+description = "Concepts and notes from Every Life Is on Fire: How Thermodynamics Explains the Origins of Living Things"
 katex = true
 showTableOfContents = false
 +++

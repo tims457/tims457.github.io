@@ -8,7 +8,7 @@ description = "Using natural language processing to visualize news coverage."
 katex = true
 +++
 
-# Background
+## Background
 
 Examining how news coverage changes can be as interesting as the events themselves. There is a massive amount of information published by the media every day (not to mention blogs, social media, podcasts, etc.), making it challenging to measure the shifting discussion around a topic or event. It can even be difficult to realize that the conversation has changed. However, modern natural language processing can help visualize the debate.
 
@@ -23,7 +23,7 @@ This graph shows the articles matching a search for "COVID-19" in the past week.
 
 I'm not the first person to write about these techniques. Ben Hunt calls his analysis the [Narrative Machine](https://www.epsilontheory.com/the-narrative-machine/). Ben discusses how you can use these tools to watch how the narrative around a topic shifts over time, which ones fade, and which ones take hold to become the prevailing conversation.
 
-# Streamlit app
+## Streamlit app
 
 I'd like to try and see this for myself, and since I don't have the financial resources to pay a Primer or similar company, I made my own version. The app, built with [Streamlit](https://streamlit.io/), collects the latest news on a few relevant topics displaying graphs with the last week's content. I'm using free services so the amount of news I can sift through, store, and display is limited, but I'll try and keep it relevant. Expect some tweaks and occasional topic changes. Also, I'm sure it will only handle so much traffic so if it appears to be down, come back later.
 
