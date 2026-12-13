@@ -1,7 +1,10 @@
 <header class="site-header">
+  {{/* The homepage shows the name in the banner. */}}
+  {{ if not .IsHome }}
   <h1 class="site-title">
     <a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
   </h1>
+  {{ end }}
   <nav class="site-nav">
     {{ range .Site.Menus.main }}
       {{ if hasPrefix .URL "http" }}

@@ -1,6 +1,64 @@
 {{ define "main" }}
-<h1>{{ .Site.Title }}</h1>
-<section>
+{{/* banner = "topo" (click to roll a ball) or "landscape" (the 3D search drawing). */}}
+{{ $banner := .Params.banner | default "landscape" }}
+<div class="band band-{{ $banner }}">
+  {{ with resources.Get (printf "img/%s.svg" $banner) }}
+  <div class="band-art">{{ .Content | safeHTML }}</div>
+  {{ end }}
+  <div class="band-title">
+    <h1>{{ .Site.Title }}</h1>
+    {{ with .Params.quote }}
+    <blockquote class="band-quote">
+      <p>&ldquo;{{ . }}&rdquo;</p>
+      {{ with $.Params.quoteSource }}<cite>&mdash; {{ . }}</cite>{{ end }}
+    </blockquote>
+    {{ end }}
+  </div>
+</div>
+{{ if eq $banner "topo" }}
+  {{ $script := resources.Get "js/topo.js" | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}
+
+<div class="home-about">
   {{ .Content }}
-</section>
+  {{ with .Params.links }}
+  <ul class="icon-links">
+    {{ range . }}
+    <li>
+      <a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}" title="{{ .name }}">
+        {{- partial "icon.html" .icon -}}
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</div>
+
+{{ with where .Site.RegularPages "Section" "archive" }}
+<h2 class="home-heading">Writing</h2>
+{{ range .ByDate.Reverse }}
+  {{ $summary := .Description | default .Params.excerpt }}
+  {{ with $summary }}{{ $summary = printf "%s%s" (upper (substr . 0 1)) (substr . 1) }}{{ end }}
+  {{ partial "home-entry.html" (dict
+      "url" .RelPermalink
+      "title" .Title
+      "summary" $summary
+      "side" (.Date.Format "Jan 2006")) }}
+{{ end }}
+{{ end }}
+
+{{ with .Params.research }}
+<h2 class="home-heading">Research</h2>
+{{ range . }}
+  {{ partial "home-entry.html" (dict "url" .url "title" .title "summary" .venue "side" .year) }}
+{{ end }}
+{{ end }}
+
+{{ with .Params.projects }}
+<h2 class="home-heading">Projects</h2>
+{{ range . }}
+  {{ partial "home-entry.html" (dict "url" .url "title" .title "summary" .summary "side" .label) }}
+{{ end }}
+{{ end }}
 {{ end }}

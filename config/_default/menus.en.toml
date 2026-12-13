@@ -25,12 +25,6 @@
  pageRef = "research"
  weight = 30
 
-[[main]]
- name = ""
- pre = "x-twitter"
- url = "https://x.com/tims457"
- weight = 40
-
 #[[main]]
 #  name = "example sub-menu 2"
 #  parent = "Parent"
