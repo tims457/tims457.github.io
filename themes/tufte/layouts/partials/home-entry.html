@@ -1,0 +1,7 @@
+<div class="entry">
+  <div>
+    <a class="entry-title" href="{{ .url }}">{{ .title }}</a>
+    {{ with .summary }}<div class="entry-summary">{{ . }}</div>{{ end }}
+  </div>
+  <div class="entry-side">{{ .side }}</div>
+</div>

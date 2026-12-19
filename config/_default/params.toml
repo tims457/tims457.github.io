@@ -1,0 +1,6 @@
+# -- Tufte Theme Options --
+
+enableSearch = true
+
+[article]
+  showTableOfContents = true
