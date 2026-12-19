@@ -35,11 +35,6 @@ title = "Neural Networks for Onboard Maneuver Design"
 venue = "International Astronautical Congress"
 url = "https://www.researchgate.net/publication/364011483_Neural_Networks_for_Onboard_Maneuver_Design"
 
-[[projects]]
-title = "Super Mario Land RL"
-label = "GitHub"
-summary = "Learning the PufferLib reinforcement learning library with an agent that plays Super Mario Land."
-url = "https://github.com/tims457/super-mario-land-rl"
 +++
 
 I'm interested in aerospace engineering, physics, machine learning / artificial intelligence, and complex systems. I live in Colorado and enjoy hiking, trail running (including the occasional ultramarathon), biking, and climbing.
