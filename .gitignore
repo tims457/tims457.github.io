@@ -2,3 +2,9 @@
 /resources/
 .hugo_build.lock
 __pycache__/
+_site/
+.sass-cache
+.jekyll-metadata
+.vscode/
+.replit
+.local
